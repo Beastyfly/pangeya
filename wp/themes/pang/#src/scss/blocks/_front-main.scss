@@ -1,0 +1,367 @@
+// ===== FRONT-MAIN START =====
+.front-main {
+	overflow: hidden;
+
+	&__top {
+		background: linear-gradient(90deg, #01013f 52.69%, #030d46 60.44%, #082354 75.59%, #072052 89.36%);
+		color: $White;
+		position: relative;
+
+		@media screen and (max-width: 767px) {
+			background: $DBlue4;
+		}
+
+		&::before {
+			content: "";
+			display: block;
+			width: 247px;
+			height: 247px;
+			background: url(../img/home/front-bg.png) no-repeat center/contain;
+			position: absolute;
+			top: 86px;
+			left: 0;
+			transform: translate(-20px, 0);
+
+			@media screen and (max-width: 1200px) {
+				display: none;
+			}
+		}
+	}
+
+	&__top-content {
+		@include adaptiv-value("padding-top", 120, 60, 1);
+		@include adaptiv-value("padding-bottom", 220, 60, 1);
+
+		@media screen and (max-width: 767px) {
+			padding-bottom: 0;
+		}
+
+		.image-full__body {
+			padding-top: 0;
+			padding-bottom: 0;
+
+			@media screen and (min-width: 768px) {
+				width: 50%;
+			}
+			@media screen and (max-width: 767px) {
+				padding: 0;
+			}
+		}
+	}
+
+	&__subtitle {
+		margin-bottom: 20px;
+	}
+
+	&__title {
+		@include adaptiv-value("margin-bottom", 55, 40, 1);
+	}
+
+	&__btn {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: 450px;
+
+		@media screen and (max-width: 450px) {
+			a {
+				width: 100%;
+			}
+		}
+	}
+
+	&__btn-anim {
+		position: relative;
+
+		@media screen and (max-width: 450px) {
+			display: none;
+		}
+
+		&::before {
+			content: "";
+			display: block;
+			width: 72px;
+			height: 16px;
+			background: url(../img/home/text-anim-arrow.svg) no-repeat center/contain;
+			position: absolute;
+			right: 0;
+			top: 40%;
+			transform: translate(-50%, -50%);
+			animation: shake-horizontal 1s linear infinite;
+		}
+
+		img {
+			animation: rotate 5s linear infinite;
+		}
+	}
+
+	&__top-planet {
+		@media screen and (min-width: 768px) and (min-width: $layoutDesktop + "px") {
+			flex: 0 0 calc(((100vw - 40px) * 0.5) + 20px) !important;
+		}
+		@media screen and (max-width: 767px) {
+			min-width: 500px;
+		}
+
+		svg {
+			max-width: 100%;
+			height: auto;
+		}
+
+		.point {
+			opacity: 1;
+
+			&--company {
+				pointer-events: none;
+			}
+		}
+
+		.mainland-surface {
+			opacity: 0;
+			transition: 0.3s ease opacity 0s;
+
+			@media screen and (min-width: 992px) {
+				&:hover {
+					opacity: 1;
+					cursor: pointer;
+				}
+			}
+
+			&.active {
+				opacity: 1;
+			}
+		}
+
+		.company {
+			position: relative;
+			z-index: 1;
+			pointer-events: none;
+		}
+
+		.company--small {
+			position: relative;
+			z-index: 1;
+			pointer-events: none;
+			opacity: 0;
+			transition: 0.3s ease opacity 0s;
+
+			&.active {
+				opacity: 1;
+			}
+		}
+
+		.planet__web {
+			pointer-events: none;
+		}
+
+		@media screen and (max-width: 767px) {
+			.point,
+			.mainland-surface,
+			.company--small {
+				opacity: 1;
+			}
+		}
+	}
+
+	.image-full {
+		@media screen and (max-width: 767px) {
+			padding-bottom: 300px;
+		}
+
+		&__image {
+			@media screen and (min-width: 767px) {
+				flex: 0 0 calc(((100vw - 40px) * 0.5) + 20px);
+				display: flex;
+				align-items: center;
+			}
+		}
+	}
+
+	&__features {
+		display: flex;
+		flex-wrap: wrap;
+		margin: -10px;
+
+		@media screen and (min-width: 992px) {
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translate(-50%, 58%);
+		}
+		@media screen and (max-width: 991px) {
+			padding-top: 20px;
+			padding-bottom: 20px;
+		}
+		@media screen and (max-width: 767px) {
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translate(-50%, 14%);
+			margin: 0;
+		}
+	}
+
+	&__features-item {
+		flex: 0 0 25%;
+		display: flex;
+		padding: 10px;
+
+		@media screen and (max-width: 991px) {
+			flex: 0 0 50%;
+		}
+		@media screen and (max-width: 575px) {
+			flex: 0 0 100%;
+		}
+
+		&:last-child {
+			.front-main__features-item-wrapper {
+				background-color: $DBlue3;
+				color: $White;
+				box-shadow: 0px 8px 31px rgba(7, 30, 52, 0.3);
+			}
+		}
+	}
+
+	&__features-item-wrapper {
+		background-color: $White;
+		box-shadow: 0px 4px 20px rgba(232, 232, 232, 0.25);
+		@include adaptiv-value("padding", 30, 20, 1);
+		border-radius: 15px;
+		color: $DBlue;
+		width: 100%;
+
+		@media screen and (max-width: 1400px) {
+			padding: 20px;
+		}
+		@media screen and (max-width: 575px) {
+			display: flex;
+			align-items: center;
+		}
+
+		:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__features-item-icon {
+		display: inline-flex;
+		border-radius: 6px;
+		box-shadow: 0px 3px 6px rgba(214, 193, 0, 0.22);
+		margin-bottom: 10px;
+		max-width: 40px;
+		flex: 0 0 40px;
+
+		@media screen and (max-width: 575px) {
+			margin-right: 10px;
+			margin-bottom: 0;
+		}
+	}
+
+	&__features-item-label {
+		font-weight: 700;
+		@include adaptiv-font(24, 35, 14, 1);
+
+		@media screen and (max-width: 991px) {
+			@include adaptiv-font(24, 35, 16, 1);
+		}
+	}
+
+	&__features-item-text {
+		@include adaptiv-font(16, 22, 12, 1);
+	}
+
+	&__features-item-link {
+		@include adaptiv-value("margin-top", 27, 10, 1);
+
+		a {
+			@include adaptiv-font(22, 31, 14, 1);
+
+			@media screen and (max-width: 991px) {
+				@include adaptiv-font(22, 31, 18, 1);
+			}
+		}
+	}
+
+	&__bottom {
+		@include adaptiv-value("padding-top", 293, 160, 1);
+
+		@media screen and (max-width: 992px) {
+			@include adaptiv-value("padding-top", 150, 100, 0);
+		}
+	}
+
+	&__about-title {
+		margin-bottom: 20px;
+	}
+
+	&__about-achievements-row {
+		@media screen and (min-width: 768px) {
+			display: flex;
+			align-items: flex-start;
+			margin: 0 -10px;
+		}
+	}
+
+	&__about-achievements-left {
+		@media screen and (min-width: 768px) {
+			flex: 0 0 50%;
+			padding-left: 10px;
+			padding-right: 10px;
+		}
+		@media screen and (max-width: 767px) {
+			padding-bottom: 20px;
+		}
+
+		:first-child {
+			margin-top: 0;
+		}
+		:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__about-achievements-label {
+		position: relative;
+		@include adaptiv-font(24, 34, 16, 1);
+	}
+
+	&__about-achievements-right {
+		@include adaptiv-font(18, 25, 14, 1);
+
+		@media screen and (min-width: 768px) {
+			flex: 0 0 50%;
+			padding-left: 10px;
+			padding-right: 10px;
+		}
+
+		:first-child {
+			margin-top: 0;
+		}
+		:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+@keyframes shake-horizontal {
+	0%,
+	100% {
+		transform: translateX(-50%);
+	}
+	50% {
+		transform: translateX(-60%);
+	}
+}
+
+@keyframes rotate {
+	0% {
+		transform: rotate(0);
+	}
+	50% {
+		transform: rotate(180deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+// ===== FRONT-MAIN END =====

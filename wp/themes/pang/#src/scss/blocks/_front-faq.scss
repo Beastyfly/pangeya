@@ -1,0 +1,29 @@
+// ===== FRONT-FAQ START =====
+.front-faq {
+	@include adaptiv-value("margin-top", 150, 100, 1);
+	@include adaptiv-value("margin-bottom", 150, 100, 1);
+
+	&__subtitle {
+		margin-bottom: 10px;
+	}
+
+	&__title {
+		@include adaptiv-value("margin-bottom", 60, 40, 1);
+	}
+
+	&__list {
+	}
+
+	&__btn {
+		&:not(:first-child) {
+			margin-top: 40px;
+		}
+
+		@media screen and (max-width: 450px) {
+			a {
+				width: 100%;
+			}
+		}
+	}
+}
+// ===== FRONT-FAQ END =====

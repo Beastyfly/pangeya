@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Маркетплейсы";
+$arDirProperties = Array(
+
+);
+?>

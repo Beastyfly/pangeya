@@ -1,0 +1,50 @@
+// ===== FRONT-MARKET START =====
+.front-market {
+	@include adaptiv-value("margin-top", 150, 100, 1);
+	@include adaptiv-value("margin-bottom", 150, 100, 1);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	color: $White;
+
+	.container {
+		display: flex;
+		align-items: center;
+	}
+
+	&__body {
+		max-width: 578px;
+		@include adaptiv-value("padding-top", 150, 100, 1);
+		@include adaptiv-value("padding-bottom", 150, 100, 1);
+	}
+
+	&__title {
+		@include adaptiv-value("margin-bottom", 60, 40, 1);
+	}
+
+	&__text {
+		@include adaptiv-value("margin-bottom", 40, 30, 1);
+
+		:first-child {
+			margin-top: 0;
+		}
+		:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__btn {
+		@media screen and (max-width: 450px) {
+			a {
+				width: 100%;
+			}
+		}
+	}
+
+	&__parallax {
+		@media screen and (max-width: 575px) {
+			display: none;
+		}
+	}
+}
+// ===== FRONT-MARKET END =====

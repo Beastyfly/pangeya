@@ -1,0 +1,52 @@
+// ===== SOLUTIONS START =====
+.solutions {
+	@include adaptiv-value("margin-top", 150, 100, 1);
+	@include adaptiv-value("margin-bottom", 150, 100, 1);
+	padding: 100px 0;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-color: #051730;
+	background-position: left center;
+	color: $White;
+
+	@media screen and (max-width: 575px) {
+		background-image: none !important;
+	}
+
+	&__row {
+		@media screen and (min-width: 992px) {
+			display: flex;
+			align-items: flex-start;
+		}
+	}
+
+	&__left {
+		@include adaptiv-value("padding-right", 110, 20, 1);
+		flex: 0 0 50%;
+
+		@media screen and (max-width: 992px) {
+			padding: 0px 0px 40px 0px;
+		}
+	}
+
+	&__title {
+	}
+
+	&__right {
+		max-width: 540px;
+	}
+
+	&__text {
+		font-family: $fontMain;
+		font-weight: 700;
+		margin-bottom: 40px;
+	}
+
+	&__btn {
+		a {
+			@include adaptiv-value("padding-left", 60, 30, 1);
+			@include adaptiv-value("padding-right", 60, 30, 1);
+		}
+	}
+}
+// ===== SOLUTIONS END =====

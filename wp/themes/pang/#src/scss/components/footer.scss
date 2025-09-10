@@ -1,0 +1,362 @@
+.footer {
+    border-top: 1px solid $LGray2;
+    font-weight: 500;
+
+    &__top {
+        @include adaptiv-value("padding-bottom", 60, 20, 1);
+    }
+
+    &__info {
+        display: flex;
+
+        @media screen and (min-width: 768px) {
+            background-color: $White;
+            border-radius: 15px;
+            box-shadow: 0px 4px 20px rgba(6, 22, 38, 0.2);
+            transform: translate(0, -50%);
+        }
+        @media screen and (max-width: 767px) {
+            flex-wrap: wrap;
+        }
+    }
+
+    &__logo {
+        @media screen and (min-width: 768px) {
+            flex: 0 0 24%;
+            background-color: $DBlue3;
+            color: $White;
+            border-radius: 15px 0 0 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media screen and (max-width: 767px) {
+            @include adaptiv-value("padding-top", 20, 30, 0);
+            @include adaptiv-value("padding-right", 20, 10, 0);
+            padding-bottom: 0;
+            order: 1;
+            flex: 0 0 50%;
+        }
+
+        .logo__link {
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 110px;
+
+            @media screen and (max-width: 767px) {
+                justify-content: flex-start;
+            }
+        }
+
+        .logo__img {
+            max-width: 100%;
+
+            svg {
+                @include adaptiv-value("width", 110, 55, 1);
+                height: auto;
+
+                path {
+                    @media screen and (min-width: 768px) {
+                        fill: $White;
+                    }
+                }
+            }
+        }
+    }
+
+    &__contacts {
+        flex: 1;
+
+        @media screen and (max-width: 767px) {
+            order: 3;
+            flex: 0 0 100%;
+        }
+    }
+
+    &__contacts-list {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        @include adaptiv-value("padding-top", 40, 10, 1);
+        @include adaptiv-value("padding-bottom", 40, 10, 1);
+        @include adaptiv-value("margin-top", -20, -10, 1);
+        @include adaptiv-value("margin-bottom", -20, -10, 1);
+
+        @media screen and (max-width: 767px) {
+            margin-top: 0;
+            margin-bottom: 0;
+            @include adaptiv-value("margin-left", -20, -10, 1);
+            @include adaptiv-value("margin-right", -20, -10, 1);
+            flex-direction: row-reverse;
+        }
+    }
+
+    &__contacts-item {
+        @include adaptiv-value("padding", 20, 10, 1);
+
+        @media screen and (max-width: 767px) {
+            flex: 0 0 50%;
+        }
+    }
+
+    &__contacts-item-label {
+        margin-bottom: 10px;
+        font-weight: 500;
+        @include adaptiv-font(14, 20, 12, 1);
+        color: $DGray;
+    }
+
+    &__contact {
+        margin-bottom: 10px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__contacts-item-link {
+        display: flex;
+        align-items: flex-start;
+        font-weight: 500;
+        @include adaptiv-font(18, 25, 10, 1);
+        color: $DBlue3;
+        max-width: 280px;
+
+        img {
+            @include adaptiv-value("margin-right", 10, 5, 1);
+            flex: 0 0 20px;
+            @include adaptiv-value("flex-basis", 20, 15, 1);
+            @include adaptiv-value("max-width", 20, 15, 1);
+        }
+
+        &--phone {
+            font-weight: 700;
+            text-decoration: underline transparent;
+            transition: 0.3s ease all 0s;
+
+            @media screen and (min-width: 992px) {
+                &:hover {
+                    text-decoration: underline $DBlue3;
+                    opacity: 0.6;
+                }
+            }
+        }
+
+        &--mail {
+            text-decoration: underline $DBlue3;
+            transition: 0.3s ease all 0s;
+
+            @media screen and (min-width: 992px) {
+                &:hover {
+                    text-decoration: underline $DBlue3;
+                    opacity: 0.6;
+                }
+            }
+        }
+    }
+
+    &__social {
+        @include adaptiv-value("padding", 40, 20, 1);
+
+        @media screen and (max-width: 767px) {
+            order: 2;
+            flex: 0 0 50%;
+            @include adaptiv-value("padding-top", 20, 30, 0);
+            padding-bottom: 0;
+            @include adaptiv-value("padding-left", 20, 10, 0);
+            padding-right: 0;
+        }
+    }
+
+    &__social-items {
+        display: flex;
+        flex-wrap: wrap;
+        @include adaptiv-value("margin", -10, -5, 1);
+    }
+
+    &__social-item {
+        display: block;
+        @include adaptiv-value("padding", 10, 5, 1);
+        transition: 0.3s ease transform 0s;
+
+        @media screen and (min-width: 992px) {
+            &:hover {
+                transform: translate(0, 5px);
+            }
+        }
+        @media screen and (max-width: 767px) {
+            @include adaptiv-value("max-width", 40, 30, 0);
+        }
+    }
+
+    &__top-bottom {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    &__menu {
+        @media screen and (max-width: 992px) {
+            flex: 0 0 25%;
+        }
+        @media screen and (max-width: 767px) {
+            flex: 1;
+        }
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .menu-item {
+        flex: 0 0 50%;
+        margin: 0 0 12px;
+
+        a {
+            @include adaptiv-font(14, 20, 12, 1);
+        }
+    }
+
+    &__menu-label {
+        &:not(:last-child) {
+            margin-bottom: 20px;
+        }
+
+        @media screen and (max-width: 767px) {
+            margin-bottom: 10px;
+        }
+    }
+
+    &__contacts-country {
+        display: flex;
+        flex-wrap: wrap;
+        @include adaptiv-value("margin-top", -10, -5, 1);
+        @include adaptiv-value("margin-bottom", -10, -5, 1);
+
+        @media screen and (max-width: 767px) {
+            display: none;
+        }
+    }
+
+    &__contacts-country-item {
+        @include adaptiv-value("padding-top", 10, 5, 1);
+        @include adaptiv-value("padding-bottom", 10, 5, 1);
+        @include adaptiv-value("padding-left", 20, 10, 1);
+        @include adaptiv-value("padding-right", 20, 10, 1);
+        flex: 0 0 33.333%;
+
+        @media screen and (max-width: 1200px) {
+            flex: 0 0 50%;
+        }
+    }
+
+    &__contacts-country-item-label {
+        margin-bottom: 20px;
+    }
+
+    &__contacts-country-item-text {
+        @include adaptiv-font(14, 20, 12, 1);
+        color: $DBlue3;
+
+        :first-child {
+            margin-top: 0;
+        }
+        :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__request {
+        @media screen and (max-width: 992px) {
+            flex: 0 0 25%;
+        }
+        @media screen and (max-width: 767px) {
+            display: none;
+        }
+    }
+
+    &__request-label {
+    }
+
+    &__request-text {
+        @include adaptiv-font(14, 20, 10, 1);
+        margin-bottom: 20px;
+    }
+
+    .form__input {
+        height: 40px;
+        border-radius: 10px;
+        background-color: $LGray3;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .wpcf7-response-output {
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .wpcf7-not-valid-tip {
+        font-size: 12px;
+    }
+
+    .btn {
+        min-height: 40px;
+        padding: 10px;
+        width: 100%;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    &__bottom {
+        @include adaptiv-value("padding-top", 20, 10, 1);
+        @include adaptiv-value("padding-bottom", 20, 10, 1);
+        border-top: 1px solid $LGray2;
+        @include adaptiv-font(14, 20, 10, 1);
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+
+    &__copyright {
+        color: $DGray2;
+        flex: 1;
+    }
+
+    &__policy {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        @include adaptiv-value("margin-top", -10, -5, 1);
+        @include adaptiv-value("margin-bottom", -10, -5, 1);
+        @include adaptiv-value("margin-left", -20, -10, 1);
+        @include adaptiv-value("margin-right", -20, -10, 1);
+    }
+
+    &__policy-link {
+        display: inline-flex;
+        @include adaptiv-value("padding-top", 10, 5, 1);
+        @include adaptiv-value("padding-bottom", 10, 5, 1);
+        @include adaptiv-value("padding-left", 20, 10, 1);
+        @include adaptiv-value("padding-right", 20, 10, 1);
+
+        &:last-child {
+            a {
+                color: $DBlue3;
+            }
+        }
+
+        a {
+            color: $DGray2;
+            transition: 0.3s ease opacity 0s;
+
+            @media screen and (min-width: 992px) {
+                &:hover {
+                    opacity: 0.6;
+                }
+            }
+        }
+    }
+}

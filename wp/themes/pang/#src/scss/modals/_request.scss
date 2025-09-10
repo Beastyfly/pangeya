@@ -1,0 +1,85 @@
+// ===== REQUEST START =====
+.request {
+	&__title {
+		font-weight: 700;
+		text-align: center;
+		color: $DBlue;
+
+		&:not(:last-child) {
+			@include adaptiv-value("margin-bottom", 40, 20, 1);
+		}
+	}
+
+	&__text {
+		border-left: 4px solid $Yellow;
+		padding-left: 10px;
+
+		&:not(:last-child) {
+			@include adaptiv-value("margin-bottom", 40, 20, 1);
+		}
+	}
+
+	.form {
+		&__body {
+		}
+
+		&__row {
+		}
+
+		&__item {
+			position: relative;
+			@include adaptiv-value("margin-bottom", 30, 27, 1);
+		}
+
+		&__label {
+			display: inline-block;
+			background-color: $White;
+			padding: 0 5px;
+			position: absolute;
+			left: 20px;
+			top: 0;
+			z-index: 2;
+			transform: translate(0, -50%);
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 20px;
+			color: rgba($color: $fontColor, $alpha: 0.5);
+			pointer-events: none;
+		}
+
+		&__input {
+			min-height: 60px;
+			border: 1px solid $DGray3;
+			border-radius: 10px;
+			font-size: 16px;
+			line-height: 22px;
+		}
+
+		&__button {
+			width: 100%;
+			margin-bottom: 10px;
+		}
+
+		&__privacy {
+			font-weight: 300;
+			font-size: 14px;
+			line-height: 19px;
+
+			a {
+				font-weight: 400;
+				color: initial;
+				text-decoration: underline $fontColor from-font;
+				text-underline-offset: 3px;
+				transition: 0.3s ease text-decoration, 0.3s opacity 0s;
+
+				@media (any-hover: hover) {
+					&:hover {
+						text-decoration: underline transparent from-font;
+						opacity: 0.6;
+					}
+				}
+			}
+		}
+	}
+}
+// ===== REQUEST END =====

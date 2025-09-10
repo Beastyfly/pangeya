@@ -1,0 +1,226 @@
+.form {
+    &__body {
+        position: relative;
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -8px;
+    }
+
+    &__item {
+        margin: 0px 0px 20px 0px;
+    }
+
+    &__label {
+        display: block;
+        margin: 0px 0px 10px 0px;
+    }
+
+    &__input {
+        height: 50px;
+        padding: 0px 20px;
+        border-radius: 5px;
+        width: 100%;
+        font-size: 18px;
+        transition: all 0.5s ease 0s;
+
+        &::placeholder {
+            opacity: 1;
+            transition: 0.3s ease opacity 0s;
+        }
+
+        &:focus {
+            &::placeholder {
+                opacity: 0;
+            }
+        }
+
+        &--whatever {
+            display: none;
+        }
+    }
+}
+
+.qsm_contact_div {
+    display: flex;
+    align-items: center;
+}
+
+.qmn_mc_answer_wrap {
+    input {
+        appearance: none;
+        -moz-appearance: none;
+        -webkit-appearance: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        left: 0;
+        top: 0;
+        z-index: -1;
+
+        &:checked {
+            & + label {
+                font-weight: 700;
+
+                &::before {
+                    background-color: $DBlue3;
+                }
+            }
+        }
+    }
+
+    label {
+        font-weight: 400;
+        @include adaptiv-font(18, 25, 14, 1);
+        display: block;
+        position: relative;
+        padding-left: 20px;
+        cursor: pointer;
+        transition: $transition ease all 0s;
+
+        &::before {
+            content: "";
+            display: block;
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: $White;
+            border: 1px solid $DBlue3;
+            border-radius: 50%;
+            transition: $transition ease background-color 0s;
+        }
+    }
+}
+
+.qsm-question-comment__wrapper {
+    position: relative;
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+
+    &::before {
+        content: "";
+        display: block;
+        width: 10px;
+        height: 10px;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: $White;
+        border: 1px solid $DBlue3;
+        border-radius: 50%;
+        transition: $transition ease background-color 0s;
+    }
+
+    .qsm-question-comment {
+        border-bottom: 1px solid $DGray3;
+        border-radius: 0;
+        @include adaptiv-font(16, 22, 14, 1);
+        color: $DGray3;
+        width: 100%;
+        padding: 0;
+    }
+
+    &._active {
+        &::before {
+            background-color: $DBlue3;
+        }
+    }
+}
+
+.cf7-checkbox {
+    .wpcf7-list-item {
+        margin: 0;
+
+        input {
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            left: 0;
+            top: 0;
+            z-index: -1;
+
+            &:checked {
+                & + .wpcf7-list-item-label {
+                    &::after {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+
+        .wpcf7-list-item-label {
+            font-weight: 700;
+            @include adaptiv-font(16, 22, 12, 1);
+            padding-left: 30px;
+            cursor: pointer;
+
+            &::before,
+            &::after {
+                content: "";
+                display: block;
+                width: 20px;
+                height: 20px;
+                flex: 0 0 20px;
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            &::before {
+                background: url(../img/icons/checkbox.svg) no-repeat center/contain;
+            }
+
+            &::after {
+                opacity: 0;
+                background: url(../img/icons/checkbox-checked.svg) no-repeat center/contain;
+                transition: $transition ease opacity 0s;
+            }
+        }
+    }
+}
+
+.iti {
+    width: 100%;
+
+    &__flag-container {
+        &:hover {
+            .iti__selected-flag {
+                background-color: transparent !important;
+            }
+        }
+    }
+
+    &__country-list {
+        z-index: 3;
+    }
+
+    &__flag-container {
+        right: auto;
+
+        & + input {
+            padding-left: 52px !important;
+            padding-right: 21px !important;
+        }
+    }
+
+    &__selected-flag {
+        padding-left: 21px;
+    }
+
+    &--allow-dropdown {
+        input {
+            padding-left: 62px !important;
+        }
+    }
+}

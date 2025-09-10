@@ -1,0 +1,78 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: $DBlue3;
+    @include adaptiv-value("min-height", 70, 60, 1);
+    padding: 20px 60px;
+    @include adaptiv-value("padding-top", 20, 18, 1);
+    @include adaptiv-value("padding-bottom", 20, 18, 1);
+    font-weight: 700;
+    @include adaptiv-font(22, 31, 18, 1);
+
+    &-bg {
+        background-color: $Yellow;
+        transition: 0.3s ease all 0s;
+
+        @media (any-hover: hover) {
+            &:hover {
+                box-shadow: 0px 4px 30px rgba(255, 229, 0, 0.3);
+            }
+            &:focus {
+                background-color: $DBlue3;
+                color: $Yellow;
+                box-shadow: none;
+            }
+        }
+    }
+
+    &-wh {
+        background-color: $White;
+        border: 1px solid $DBlue3;
+        transition: 0.3s ease all 0s;
+
+        @media (any-hover: hover) {
+            &:hover {
+                box-shadow: 0px 4px 30px rgba(17, 29, 53, 0.2);
+            }
+            &:focus {
+                color: $Yellow;
+                background-color: $DBlue3;
+                box-shadow: none;
+            }
+        }
+    }
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    @include adaptiv-font(22, 31, 18, 1);
+    color: $Yellow;
+    text-decoration: underline transparent;
+    transition: 0.3s ease all 0s;
+
+    @media screen and (min-width: 992px) {
+        &:hover {
+            text-decoration: underline $Yellow;
+        }
+    }
+
+    &::after {
+        content: "";
+        display: block;
+        @include adaptiv-value("width", 40, 20, 1);
+        height: 16px;
+        background: url(../img/icons/text-link.svg) no-repeat center/contain;
+        margin-left: 10px;
+
+        @media screen and (max-width: 767px) {
+            background: url(../img/icons/text-link-mob.svg) no-repeat center/contain;
+        }
+    }
+}
