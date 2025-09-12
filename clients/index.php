@@ -2,15 +2,17 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Клиенты");
 ?>
-<section class="archiver-clients-preview preview1 ibg" style="background-image: url('/upload/2021/09/preview-3.png');">
+<section class="archiver-clients-preview preview1 ibg" style="background-image: url('/upload/preview-3.png.webp');">
     <div class="container"><img src="/upload/2021/09/preview-3.png" alt=""><h1 class="preview1__title title-h2">Наши клиенты</h1><div class="preview1__text _content"><p>Наш успех - это, прежде всего, успех наших клиентов.</p><p>Коллектив PANGEYA высоко ценит ваше доверие и делает всё, чтобы работа с нами оставила только приятные впечатления и переросла в долгое плодотворное сотрудничество.</p></div></div></section>
 <?php
+
+
 $APPLICATION->IncludeComponent(
     "bitrix:news.list",
     "clients",
     [
         "IBLOCK_TYPE" => "content",
-        "IBLOCK_ID" => "4",
+        "IBLOCK_ID" => "3",
         "NEWS_COUNT" => "9999",
         "SORT_BY1" => "ACTIVE_FROM",
         "SORT_ORDER1" => "DESC",
@@ -25,8 +27,8 @@ $APPLICATION->IncludeComponent(
         "AJAX_OPTION_JUMP" => "N",
         "AJAX_OPTION_STYLE" => "Y",
         "AJAX_OPTION_HISTORY" => "N",
-        "CACHE_TYPE" => "A",
-        "CACHE_TIME" => "36000000",
+        "CACHE_TYPE" => "N",
+        "CACHE_TIME" => "0",
         "CACHE_FILTER" => "N",
         "CACHE_GROUPS" => "Y",
         "PREVIEW_TRUNCATE_LEN" => "",

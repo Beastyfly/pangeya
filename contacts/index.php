@@ -8,7 +8,7 @@ $APPLICATION->IncludeComponent(
     "contacts",
     [
         "IBLOCK_TYPE" => "content",
-        "IBLOCK_ID" => "5", // укажите ID инфоблока контактов
+        "IBLOCK_ID" => "4", // укажите ID инфоблока контактов
         "NEWS_COUNT" => "9999",
         "SORT_BY1" => "SORT",
         "SORT_ORDER1" => "ASC",
